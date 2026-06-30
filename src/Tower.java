@@ -13,6 +13,7 @@
 package src;
 
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 
 import src.aircraft.Flyable;
@@ -31,7 +32,11 @@ public class Tower {
     }
 
     protected void conditionsChanged() {
-        for (Flyable flyable : observers) {
+        // for (Flyable flyable : observers) {
+        //     flyable.updateConditions();
+        // }
+        List<Flyable> observersCopy = new ArrayList<>(observers);
+        for (Flyable flyable : observersCopy) {
             flyable.updateConditions();
         }
     }

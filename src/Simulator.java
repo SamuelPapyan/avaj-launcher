@@ -61,7 +61,6 @@ public class Simulator {
     public static void main(String[] args) {
         if (args.length < 1)
             return;
-        
         try {
             initSimulation(new File(args[0]));
             loadAircrafts();
@@ -71,6 +70,7 @@ public class Simulator {
         }
 
         while (simulationCycles-- > 0) {
+            System.out.println("=================== " + simulationCycles + " ===================");
             tower.changeWeather();
         }
     }

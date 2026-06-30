@@ -38,7 +38,7 @@ public class Aircraft {
         {
             put("JetPlane", new int[] { 0, 10, 2 });
             put("Helicopter", new int[] { 10, 0, 2 });
-            put("Baloon", new int[] { 2, 0, 4 });
+            put("Balloon", new int[] { 2, 0, 4 });
         }
     };
 
@@ -47,7 +47,7 @@ public class Aircraft {
         {
             put("JetPlane", new int[] { 0, 5, 0 });
             put("Helicopter", new int[] { 5, 0, 0 });
-            put("Baloon", new int[] { 0, 0, -5 });
+            put("Balloon", new int[] { 0, 0, -5 });
         }
     };
 
@@ -56,7 +56,7 @@ public class Aircraft {
         {
             put("JetPlane", new int[] { 0, 1, 0 });
             put("Helicopter", new int[] { 1, 0, 0 });
-            put("Baloon", new int[] { 0, 0, -3 });
+            put("Balloon", new int[] { 0, 0, -3 });
         }
     };
 
@@ -65,7 +65,7 @@ public class Aircraft {
         {
             put("JetPlane", new int[] { 0, 0, -7 });
             put("Helicopter", new int[] { 0, 0, -12 });
-            put("Baloon", new int[] { 0, 0, -15 });
+            put("Balloon", new int[] { 0, 0, -15 });
         }
     };
 
@@ -74,7 +74,6 @@ public class Aircraft {
     protected String updateCoordinates(String weather, String type) {
         int newHeight = 0;
         int[] changes = null;
-
         if (weather.equals("SUN")) {
             changes = sun.get(type);
             newHeight = this.coordinates.getHeight() + changes[coords.HEIGHT.ordinal()] > 100 ? 100 : this.coordinates.getHeight() + changes[coords.HEIGHT.ordinal()];

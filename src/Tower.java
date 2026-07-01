@@ -31,10 +31,7 @@ public class Tower {
         observers.remove(flyable);
     }
 
-    protected void conditionsChanged() {
-        // for (Flyable flyable : observers) {
-        //     flyable.updateConditions();
-        // }
+    protected void conditionChanged() {
         List<Flyable> observersCopy = new ArrayList<>(observers);
         for (Flyable flyable : observersCopy) {
             flyable.updateConditions();

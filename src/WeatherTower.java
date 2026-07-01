@@ -17,7 +17,7 @@ public class WeatherTower extends Tower {
         return WeatherProvider.getProvider().getCurrentWeather(coordinates);
     }
 
-    void changeWeather() {
-        conditionsChanged();
+    public void changeWeather() {
+        conditionChanged();
     }
 }

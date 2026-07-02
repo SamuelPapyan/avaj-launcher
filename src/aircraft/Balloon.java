@@ -10,47 +10,33 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-package src.aircraft;
+package aircraft;
 
-import java.util.HashMap;
-import src.Coordinates;
-import src.WeatherTower;
+import coordinates.Coordinates;
 
-public class Balloon extends Aircraft implements Flyable  {
-
-	private WeatherTower tower;
-	private HashMap<String, String> msg = new HashMap<String, String>() {
-		private static final long serialVersionUID = 6356290756913881892L;
-	{
-		put("SUN", "AHHH I CAN FEEL THE SKIN PEELING FROM MY FLESH!!!");
-		put("RAIN", "Who knew this inflatable rubber could act like an umbrella.");
-		put("FOG", "I'd love a fog repeller but it'd probably not a good idea in a balloon.");
-		put("SNOW", "I bet I looked like ice cream from below being covered in snow.");
-		put("GROUNDED", "Crash landing! I hope this balloon can cushion the crash!");
-	}};
+public class Balloon extends Aircraft  {
 	
-	public Balloon(String name, Coordinates coordinates) {
-		super (name, coordinates);
+	public Balloon(long id, String name, Coordinates coordinates) {
+		super (id, name, coordinates);
 	}
 
 	@Override
 	public void updateConditions() {
-		String update = this.updateCoordinates(tower.getWeather(this.coordinates), "Balloon");
-		System.out.println("Balloon#" + this.name + "(" + this.id + "): " + msg.get(update));
-		if (update == "GROUNDED") {
-			System.out.println("Balloon#" + this.name + "(" + this.id + "): landing.");
-			System.out.println("Current coordinates: Longtitude: [" + this.coordinates.getLongitude() 
-				+ "] Latitude: [" + this.coordinates.getLatitude()
-				+ "] Height: [" + this.coordinates.getHeight() + "]");
-            this.tower.unregister(this);
-            System.out.println("Tower says: Balloon#" + this.name + "(" + this.id + ")" + " unregistered from weather tower.");
+		String currentWeather = weatherTower.getWeather(coordinates);
+		if (currentWeather == "fog") {
+			fileHandler.addToOutput(String.format("%s: foggy conditions, staying in close communication.", getIdentity()));
+			coordinates.modifyHeightBy(-3);
+		} else if (currentWeather == "rain") {
+			fileHandler.addToOutput(String.format("%s: flying through a rain shower, but the balloon is handling it fine.", getIdentity()));
+			coordinates.modifyHeightBy(-5);
+		} else if (currentWeather == "snow") {
+			fileHandler.addToOutput(String.format("%s: descending through snow.", getIdentity()));
+			coordinates.modifyHeightBy(-15);
+		} else {
+			fileHandler.addToOutput(String.format("%s: beautiful weather for a smooth ascent.", getIdentity()));
+			coordinates.modifyLongitudeBy(2);
+			coordinates.modifyHeightBy(4);
 		}
-	}
-
-	@Override
-	public void registerTower(WeatherTower weatherTower) {
-		this.tower = weatherTower;
-		this.tower.register(this);
-		System.out.println("Tower says: Balloon#" + this.name + "(" + this.id + ")" + " registered to weather tower.");
+		super.updateConditions();
 	}
 }

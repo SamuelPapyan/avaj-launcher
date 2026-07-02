@@ -10,23 +10,27 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-package src;
+package weather;
 
-public class WeatherProvider {
-    private static String[] weather = {"RAIN", "FOG", "SUN", "SNOW"};
-    private static WeatherProvider weatherProvider = null;
+import coordinates.Coordinates;
 
-    private WeatherProvider() {}
+public final class WeatherProvider {
+    private static WeatherProvider instance;
+    private String[] weather;
 
-    public static WeatherProvider getProvider() {
-        if (weatherProvider == null) {
-            weatherProvider = new WeatherProvider();
+    private WeatherProvider() {
+        weather = new String[]{"fog", "rain", "snow", "sun"};
+    }
+
+    public static WeatherProvider getInstance() {
+        if (instance == null) {
+            instance = new WeatherProvider();
         }
-        return weatherProvider;
+        return instance;
     }
 
     public String getCurrentWeather(Coordinates coordinates) {
-        int index = (coordinates.getLongitude() + coordinates.getLatitude() + coordinates.getHeight()) % 4;
-        return weather[index];
+        long i = (coordinates.getLongitude() + coordinates.getLatitude() + coordinates.getHeight() + System.nanoTime()) % weather.length;
+        return weather[(int) i];
     }
 }

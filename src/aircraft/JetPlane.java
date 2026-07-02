@@ -10,49 +10,32 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-package src.aircraft;
+package aircraft;
 
-import java.util.HashMap;
+import coordinates.Coordinates;
 
-import src.Coordinates;
-import src.WeatherTower;
+public class JetPlane extends Aircraft {
+    public JetPlane(long id, String name, Coordinates coordinates) {
+		super (id, name, coordinates);
+	}
 
-public class JetPlane extends Aircraft implements Flyable {
-    private WeatherTower tower;
-
-    private HashMap<String, String> msg = new HashMap<String, String>() {
-        private static final long serialVersionUID = -6757419032351273607L;
-        {
-            put("SUN", "I bet people can see my trails in this beautiful sky!");
-            put("RAIN", "Rain? I can outspeed that anyday!");
-			put("FOG", "Good thing I installed these fog lights!");
-			put("SNOW", "I knew I should of installed those windshield wipers.");
-			put("GROUNDED", "Altitude too low, landing as safely as I can.");
+	@Override
+	public void updateConditions() {
+		String currentWeather = weatherTower.getWeather(coordinates);
+		if (currentWeather == "fog") {
+            fileHandler.addToOutput(String.format("%s: flying through foggy areas.", getIdentity()));
+            coordinates.modifyLatitudeBy(1);
+        } else if (currentWeather == "rain") {
+            fileHandler.addToOutput(String.format("%s: experiencing light rain now, everything's under control.", getIdentity()));
+            coordinates.modifyLatitudeBy(5);
+        } else if (currentWeather == "snow") {
+            fileHandler.addToOutput(String.format("%s: snow may cause slight turbulence, stay seated.", getIdentity()));
+            coordinates.modifyHeightBy(-7);
+        } else {
+            fileHandler.addToOutput(String.format("%s: cruising with clear skies and sunny views.", getIdentity()));
+            coordinates.modifyLatitudeBy(10);
+            coordinates.modifyHeightBy(2);
         }
-    };
-
-    public JetPlane(String name, Coordinates coordinates) {
-        super(name, coordinates);
-    }
-
-    @Override
-    public void updateConditions() {
-        String update = this.updateCoordinates(tower.getWeather(this.coordinates), "JetPlane");
-        System.out.println("JetPlane#" + this.name + "(" + this.id + "):" + msg.get(update));
-        if (update == "GROUNDED") {
-            System.out.println("JetPlane#" + this.name + "(" + this.id + "): landing.");
-            System.out.println("Current coordinates: Longtitude: [" + this.coordinates.getLongitude() 
-				+ "] Latitude: [" + this.coordinates.getLatitude()
-				+ "] Height: [" + this.coordinates.getHeight() + "]");
-            this.tower.unregister(this);
-            System.out.println("Tower says: JetPlane#" + this.name + "(" + this.id + ")" + " unregistered from weather tower.");
-        }
-    }
-
-    @Override
-    public void registerTower(WeatherTower weatherTower) {
-        this.tower = weatherTower;
-        this.tower.register(this);
-        System.out.println("Tower says: JetPlane#" + this.name + "(" + this.id + ")" + " registered to weather tower.");
-    }
+		super.updateConditions();
+	}
 }

@@ -10,35 +10,31 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-package src.aircraft;
+package aircraft;
 
-import src.Coordinates;
-import src.Simulator.SimulationException;
+import coordinates.Coordinates;
 
-public class AircraftFactory {
-    public static Flyable newAircraft(String type, String name, int longitude, int latitude, int height)
-        throws SimulationException {
-            if ((longitude < 0) || (latitude < 0) || (height < 0)) {
-                throw new SimulationException("Error: Cannot have negative coordinates for aircrafts");
-            }
+public final class AircraftFactory {
+    private static AircraftFactory instance;
+    private static long currentId = 0;
 
-            if (height > 100) {
-                height = 100;
-            }
-            Coordinates coordinates = new Coordinates(longitude, latitude, height);
-
-            if (type.toLowerCase().equals("helicopter")) {
-                System.out.println(type + " " + name + " has been created.");
-			    return new Helicopter(name, coordinates);
-            }
-            else if (type.toLowerCase().equals("jetplane")) {
-                System.out.println(type + " " + name + "  has been created.");
-                return new JetPlane(name, coordinates);
-            }
-            else if (type.toLowerCase().equals("balloon") || type.toLowerCase().equals("baloon") ) {
-                System.out.println(type + " " + name + "  has been created.");
-                return new Balloon(name, coordinates);
-            }
-            return null;
+    public static AircraftFactory getInstance() {
+        if (instance == null) {
+            instance = new AircraftFactory();
         }
+        return instance;
+    }
+
+    public static Flyable newAircraft(String type, String name, Coordinates coordinates) {
+        Flyable flyable;
+        if (type.equals("Balloon")) {
+            flyable = new Balloon(currentId, name, coordinates);
+        } else if (type.equals("Helicopter")) {
+            flyable = new Helicopter(currentId, name, coordinates);
+        } else {
+            flyable = new JetPlane(currentId, name, coordinates);
+        }
+        currentId++;
+        return flyable;
+    }
 }

@@ -12,7 +12,7 @@
 
 package aircraft;
 
-import coordinates.Coordinates;
+import simulator.Coordinates;
 
 public final class AircraftFactory {
     private static AircraftFactory instance;

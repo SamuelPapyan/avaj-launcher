@@ -12,7 +12,7 @@
 
 package weather;
 
-import coordinates.Coordinates;
+import simulator.Coordinates;
 
 public final class WeatherProvider {
     private static WeatherProvider instance;

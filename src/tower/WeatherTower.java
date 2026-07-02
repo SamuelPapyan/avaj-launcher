@@ -12,7 +12,7 @@
 
 package tower;
 
-import coordinates.Coordinates;
+import simulator.Coordinates;
 import weather.WeatherProvider;
 
 public class WeatherTower extends Tower {

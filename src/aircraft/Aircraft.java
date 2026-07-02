@@ -12,7 +12,7 @@
 
 package aircraft;
 
-import coordinates.Coordinates;
+import simulator.Coordinates;
 import file.FileHandler;
 
 public class Aircraft extends Flyable{

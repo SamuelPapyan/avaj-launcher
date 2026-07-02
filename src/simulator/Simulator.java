@@ -13,7 +13,7 @@
 package simulator;
 
 import aircraft.AircraftFactory;
-import coordinates.Coordinates;
+import simulator.Coordinates;
 import exceptions.InvalidArgumentsException;
 import file.FileHandler;
 import tower.WeatherTower;

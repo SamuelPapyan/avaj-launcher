@@ -12,7 +12,7 @@
 
 package aircraft;
 
-import coordinates.Coordinates;
+import simulator.Coordinates;
 
 public class Helicopter extends Aircraft {
 	

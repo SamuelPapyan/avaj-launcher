@@ -25,7 +25,7 @@ public final class AircraftFactory {
         return instance;
     }
 
-    public static Flyable newAircraft(String type, String name, Coordinates coordinates) {
+    public Flyable newAircraft(String type, String name, Coordinates coordinates) {
         Flyable flyable;
         if (type.equals("Balloon")) {
             flyable = new Balloon(currentId, name, coordinates);

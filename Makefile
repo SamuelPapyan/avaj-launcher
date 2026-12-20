@@ -15,8 +15,7 @@ NAME = avaj-launcher
 SRC_DIR = src
 BUILD_DIR = build
 OUTPUT_FILE = simulation.txt
-
-SRC = $(wildcard $(SRC_DIR)/*/*.java)
+SOURCES_FILE = sources.txt
 
 J = java
 JFLAGS = -cp $(BUILD_DIR)
@@ -28,7 +27,8 @@ RM = rm -rf
 all: $(NAME)
 
 $(NAME): $(BUILD_DIR)
-	$(JC) $(JCFLAGS) $(SRC)
+	find * -name "*.java" > $(SOURCES_FILE)
+	$(JC) $(JCFLAGS) @$(SOURCES_FILE)
 
 $(BUILD_DIR):
 	mkdir -p $@
@@ -37,8 +37,8 @@ run:
 	$(J) $(JFLAGS) simulator.Simulator scenarios/1.txt
 
 clean:
-	$(RM) $(BUILD_DIR) $(OUTPUT_FILE)
+	$(RM) $(BUILD_DIR) $(OUTPUT_FILE) $(SOURCES_FILE)
 
 re: clean all
 
-.PHONY: all clean re
+.PHONY: all clean re run

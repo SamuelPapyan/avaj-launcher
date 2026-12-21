@@ -1,0 +1,17 @@
+services:
+  java-dev:
+    container_name: avaj-launcher-dev
+
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    working_dir: /app
+
+    volumes:
+      - .:/app
+
+    stdin_open: true
+    tty: true
+
+    command: bash

@@ -1,0 +1,9 @@
+.git
+.gitignore
+build/
+sources.txt
+simulation.txt
+output/
+*.class
+.idea/
+.vscode/

@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-package simulator;
+package io.github.samuelpapyan.avaj_launcher.simulator;
 
 public class Coordinates {
     private int longitude;

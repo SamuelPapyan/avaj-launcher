@@ -10,10 +10,10 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-package aircraft;
+package io.github.samuelpapyan.avaj_launcher.aircraft;
 
-import simulator.Coordinates;
-import file.FileHandler;
+import io.github.samuelpapyan.avaj_launcher.simulator.Coordinates;
+import io.github.samuelpapyan.avaj_launcher.file.FileHandler;
 
 public class Aircraft extends Flyable{
     protected long id;

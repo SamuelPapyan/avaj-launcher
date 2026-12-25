@@ -10,9 +10,9 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-package weather;
+package io.github.samuelpapyan.avaj_launcher.weather;
 
-import simulator.Coordinates;
+import io.github.samuelpapyan.avaj_launcher.simulator.Coordinates;
 
 public final class WeatherProvider {
     private static WeatherProvider instance;

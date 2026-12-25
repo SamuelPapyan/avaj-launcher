@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-package exceptions;
+package io.github.samuelpapyan.avaj_launcher.exceptions;
 
 public class InvalidFileInformation extends Exception {
     public InvalidFileInformation() {

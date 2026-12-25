@@ -10,9 +10,9 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-package aircraft;
+package io.github.samuelpapyan.avaj_launcher.aircraft;
 
-import tower.WeatherTower;
+import io.github.samuelpapyan.avaj_launcher.tower.WeatherTower;
 
 public abstract class Flyable {
     protected WeatherTower weatherTower;

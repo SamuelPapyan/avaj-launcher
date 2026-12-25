@@ -10,14 +10,14 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-package simulator;
+package io.github.samuelpapyan.avaj_launcher.simulator;
 
-import aircraft.AircraftFactory;
-import simulator.Coordinates;
-import exceptions.InvalidArgumentsException;
-import file.FileHandler;
-import tower.WeatherTower;
-import validator.Validator;
+import io.github.samuelpapyan.avaj_launcher.aircraft.AircraftFactory;
+import io.github.samuelpapyan.avaj_launcher.simulator.Coordinates;
+import io.github.samuelpapyan.avaj_launcher.exceptions.InvalidArgumentsException;
+import io.github.samuelpapyan.avaj_launcher.file.FileHandler;
+import io.github.samuelpapyan.avaj_launcher.tower.WeatherTower;
+import io.github.samuelpapyan.avaj_launcher.validator.Validator;
 
 public class Simulator {
     public static void main(String[] args) {

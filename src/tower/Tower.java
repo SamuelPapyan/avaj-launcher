@@ -10,10 +10,10 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-package tower;
+package io.github.samuelpapyan.avaj_launcher.tower;
 
-import aircraft.Flyable;
-import file.FileHandler;
+import io.github.samuelpapyan.avaj_launcher.aircraft.Flyable;
+import io.github.samuelpapyan.avaj_launcher.file.FileHandler;
 import java.util.ArrayList;
 import java.util.List;
 

@@ -10,9 +10,9 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-package validator;
+package io.github.samuelpapyan.avaj_launcher.validator;
 
-import exceptions.InvalidFileInformation;
+import io.github.samuelpapyan.avaj_launcher.exceptions.InvalidFileInformation;
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.ArrayList;

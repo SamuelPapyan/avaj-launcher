@@ -10,10 +10,10 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-package tower;
+package io.github.samuelpapyan.avaj_launcher.tower;
 
-import simulator.Coordinates;
-import weather.WeatherProvider;
+import io.github.samuelpapyan.avaj_launcher.simulator.Coordinates;
+import io.github.samuelpapyan.avaj_launcher.weather.WeatherProvider;
 
 public class WeatherTower extends Tower {
     public String getWeather(Coordinates coordinates) {

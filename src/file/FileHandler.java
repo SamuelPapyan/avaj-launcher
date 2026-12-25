@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-package file;
+package io.github.samuelpapyan.avaj_launcher.file;
 
 import java.io.FileWriter;
 import java.io.IOException;

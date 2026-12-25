@@ -10,9 +10,9 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-package aircraft;
+package io.github.samuelpapyan.avaj_launcher.aircraft;
 
-import simulator.Coordinates;
+import io.github.samuelpapyan.avaj_launcher.simulator.Coordinates;
 
 public class Helicopter extends Aircraft {
 	
